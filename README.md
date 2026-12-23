@@ -32,3 +32,29 @@ Se corrigieron nombres de columna, textos inconsistentes, faltantes disfrazados 
 - Las variables numéricas casi no se relacionan entre sí; la correlación más alta es r = 0.16, entre edad y presupuesto.
 
 ![Fumadores según el ritmo de vida](figuras/p16.png)
+
+## Pregunta 21
+
+**¿Cuántos inquilinos cumplen con lo que busco en un compañero de departamento?**
+
+Pedí tres condiciones a la vez: que no fume, que sea ordenado y que no ponga la música alta.
+
+| Filtro | Personas | % del total |
+|---|---|---|
+| Todos | 12,000 | 100.00 % |
+| No fuma | 6,261 | 52.18 % |
+| Además es ordenado | 3,775 | 31.46 % |
+| Además no pone música alta | 2,745 | 22.88 % |
+
+![Personas que quedan con cada filtro](figuras/p21.png)
+
+**Respuesta:** cumplen las tres condiciones **2,745 personas (22.88 %)**, más o menos una de cada cuatro o cinco. El filtro que más gente quita es el de fumar, que deja fuera a casi la mitad.
+
+**Mis predicciones**
+
+| Lo que yo creía | Resultado | ¿Acerté? |
+|---|---|---|
+| Quien toca un instrumento y pone música alta es más nocturno | 73.85 % de nocturnos contra 31.86 % en el resto | Sí |
+| Quien tiene mascotas cuenta con menos presupuesto | mediana de $9,600 contra $8,900 sin mascotas | No, es al revés |
+
+**Lo que los datos no dicen:** también me importa que sea responsable, amable, atento, puntual y que respete las cosas de los demás, pero el archivo no tiene columnas para eso. Cumplir los tres filtros sirve para hacer una primera lista, no para elegir.
