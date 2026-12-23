@@ -1,9 +1,9 @@
 """EDA de perfiles de inquilinos (Práctica 2, Introducción a la Ciencia de Datos).
 
 Autora: Laura Daniela Hernández Gómez
-Uso: python eda_inquilinos.py
-Lee el CSV de esta carpeta, imprime los resultados y guarda las gráficas en figuras/.
-"""
+Uso: python eda_inquilinos.py"""
+
+git switch -c pregunta-21
 import sys
 from pathlib import Path
 
