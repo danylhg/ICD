@@ -1,9 +1,8 @@
 """EDA de perfiles de inquilinos (Práctica 2, Introducción a la Ciencia de Datos).
 
 Autora: Laura Daniela Hernández Gómez
-Uso: python eda_inquilinos.py"""
-
-git switch -c pregunta-21
+Uso: python eda_inquilinos.py
+"""
 import sys
 from pathlib import Path
 
@@ -401,3 +400,43 @@ datos_resumen = [
 ]
 for dato, valor in datos_resumen:
     print(f"{dato}: {valor}")
+
+
+# --- 21. ¿Cuántos inquilinos cumplen con lo que busco en un compañero?
+print("\n--- 21. Mi compañero de departamento ideal")
+condiciones = [
+    ("No fuma", inq["fumador"] == "no"),
+    ("Además es ordenado", inq["orden"] == "ordenada"),
+    ("Además no pone música alta", inq["musica_alta"] == "no"),
+]
+cumple = pd.Series(True, index=inq.index)
+pasos = [("Todos", len(inq))]
+for nombre, condicion in condiciones:
+    cumple = cumple & condicion  # solo siguen quienes cumplen todo lo anterior
+    pasos.append((nombre, int(cumple.sum())))
+
+print("| Filtro | Personas | % del total |")
+print("|---|---|---|")
+for nombre, n in pasos:
+    print(f"| {nombre} | {n:,} | {n / len(inq) * 100:.2f} % |")
+
+fig, ax = plt.subplots()
+etiquetas = [nombre for nombre, _ in pasos]
+personas = [n for _, n in pasos]
+barras = ax.barh(etiquetas, personas, color=[relleno] * (len(pasos) - 1) + [color2], height=0.6)
+ax.bar_label(barras, labels=[f"{n:,} ({n / len(inq) * 100:.1f}%)" for n in personas], padding=4)
+ax.invert_yaxis()
+ax.margins(x=0.2)
+ax.set_title("¿Cuántos quedan al buscar a mi compañero ideal?")
+ax.set_xlabel("Personas")
+guardar("p21")
+
+# Mis dos predicciones antes de ver los datos
+musicos_ruidosos = (inq["instrumento"] == "si") & (inq["musica_alta"] == "si")
+nocturno = inq["ritmo"] == "nocturno"
+print("\nPredicción 1: quien toca un instrumento y pone música alta es más nocturno")
+print(f"  nocturnos en ese grupo: {nocturno[musicos_ruidosos].mean() * 100:.2f} %")
+print(f"  nocturnos en el resto:  {nocturno[~musicos_ruidosos].mean() * 100:.2f} %")
+
+print("\nPredicción 2: quien tiene mascotas cuenta con menos presupuesto de renta")
+print(inq.groupby("mascotas")["presupuesto_renta"].agg(["median", "mean"]).round(2))
